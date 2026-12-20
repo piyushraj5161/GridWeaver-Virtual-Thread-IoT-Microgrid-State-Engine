@@ -17,16 +17,26 @@ public class MicrogridEngine {
 
     public void displayMicrogridStatus() {
 
-        System.out.println("\n===== MICROGRID STATUS =====");
+        double generatedPower = solarPanel.generatePower();
+        double consumedPower = smartMeter.getPowerConsumption();
 
-        solarPanel.displaySolarStatus();
+        double powerBalance = generatedPower - consumedPower;
 
-        System.out.println();
+        System.out.println("\n===== MICROGRID STATE =====");
 
-        battery.displayBatteryStatus();
+        System.out.println("Generated Power: " + generatedPower + " Watts");
+        System.out.println("Consumed Power: " + consumedPower + " Watts");
+        System.out.println("Power Balance: " + powerBalance + " Watts");
 
-        System.out.println();
+        if (powerBalance > 0) {
+            System.out.println("Grid Status: SURPLUS POWER");
+        } else if (powerBalance < 0) {
+            System.out.println("Grid Status: POWER DEFICIT");
+        } else {
+            System.out.println("Grid Status: BALANCED");
+        }
 
-        smartMeter.displayMeterStatus();
+        System.out.println("Battery Level: "
+                + battery.getBatteryLevel() + "%");
     }
 }
