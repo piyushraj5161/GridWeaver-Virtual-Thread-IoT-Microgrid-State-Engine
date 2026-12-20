@@ -8,22 +8,30 @@ public class Main {
         System.out.println("       GRIDWEAVER ENGINE");
         System.out.println("================================");
 
-        Thread virtualThread = Thread.startVirtualThread(() -> {
+        SolarPanel solar = new SolarPanel(500, true);
 
-            System.out.println("Virtual Thread Started");
-            System.out.println("GridWeaver State Engine Running");
+        Battery battery = new Battery(1000, 85, true);
 
+        SmartMeter meter = new SmartMeter(300, true);
+
+        MicrogridEngine engine = new MicrogridEngine(
+                solar, battery, meter
+        );
+
+        Thread.startVirtualThread(() -> {
+            solar.displaySolarStatus();
         });
 
-        try {
-            virtualThread.join();
+        Thread.startVirtualThread(() -> {
+            battery.displayBatteryStatus();
+        });
 
-        } catch (InterruptedException e) {
+        Thread.startVirtualThread(() -> {
+            meter.displayMeterStatus();
+        });
 
-            Thread.currentThread().interrupt();
-            System.out.println("Execution Interrupted");
-        }
+        engine.displayMicrogridStatus();
 
-        System.out.println("GridWeaver Execution Completed");
+        System.out.println("\nGridWeaver Engine Completed");
     }
 }
